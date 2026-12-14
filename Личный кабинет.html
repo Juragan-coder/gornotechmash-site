@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Личный кабинет — ГОРНТЕХМАШ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-600: #2E5FB7;
+    --brand-700: #244A8F;
+    --brand-800: #1C396E;
+    --brand-100: #E8EEF9;
+    --brand-050: #F0F4FA;
+    --n-0:   #FFFFFF;
+    --n-50:  #F6F7F9;
+    --n-100: #E3E7EC;
+    --n-300: #9AA3AE;
+    --n-600: #5A6472;
+    --n-800: #1C242E;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    overflow-y: scroll;
+  }
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--n-800);
+    background: var(--n-50);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, .logo { font-family: 'Montserrat', Arial, sans-serif; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    width: 100%;
+  }
+
+  main { flex: 1; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    width: 100%;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 72px;
+    min-width: 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    color: var(--n-800);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--brand-600);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .main-nav a {
+    font-size: 14px;
+    color: var(--n-600);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .main-nav a:hover { color: var(--brand-600); }
+  .main-nav a.active {
+    color: var(--brand-600);
+    font-weight: 600;
+    border-bottom-color: var(--brand-600);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .search {
+    flex: 0 1 200px;
+    min-width: 130px;
+    height: 40px;
+    border: 1px solid var(--n-100);
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--n-800);
+    background: var(--n-50);
+    outline: none;
+  }
+  .search::placeholder { color: var(--n-300); }
+  .search:focus { border-color: var(--brand-600); background: #fff; }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--brand-600); color: #fff; }
+  .btn-primary:hover { background: var(--brand-700); }
+  .btn-primary:active { background: var(--brand-800); }
+
+  .breadcrumbs {
+    margin: 24px 0 16px;
+    font-size: 13px;
+    color: var(--n-300);
+  }
+  .breadcrumbs a { color: var(--n-300); text-decoration: none; }
+  .breadcrumbs a:hover { color: var(--brand-600); }
+  .breadcrumbs .sep { margin: 0 8px; }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 48px;
+  }
+
+  .sidebar {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 96px;
+  }
+
+  .sidebar-link {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--n-600);
+    text-decoration: none;
+    transition: background .15s, color .15s;
+    cursor: pointer;
+  }
+  .sidebar-link:hover { background: var(--brand-050); color: var(--brand-600); }
+  .sidebar-link.active {
+    background: var(--brand-100);
+    color: var(--brand-600);
+  }
+
+  .btn-exit {
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid var(--n-100);
+    color: var(--n-600);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-exit:hover {
+    border-color: var(--brand-600);
+    color: var(--brand-600);
+    background: var(--brand-050);
+  }
+
+  .section-block { display: none; }
+  .section-block.active-section { display: block; }
+
+  .table-wrapper {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+  }
+
+  thead {
+    background: var(--n-50);
+  }
+
+  th, td {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 14px;
+    color: var(--n-600);
+  }
+
+  th {
+    color: var(--n-800);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  tbody tr:hover { background: var(--n-50); }
+
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .status-new { background: #E8F0FF; color: var(--brand-600); }
+  .status-work { background: #FFF8E6; color: #B76A00; }
+  .status-kp { background: #E3F2FD; color: #1976D2; }
+  .status-shipped { background: #E8F5E9; color: #2E7D32; }
+  .status-done { background: #E3F2FD; color: #1976D2; }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 20px 20px;
+  }
+
+  .page-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--n-600);
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s;
+    cursor: pointer;
+  }
+  .page-btn:hover { border-color: var(--brand-600); color: var(--brand-600); }
+  .page-btn.active {
+    background: var(--brand-600);
+    border-color: var(--brand-600);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* --- Раздел «Тип оборудования» --- */
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .type-card {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-decoration: none;
+    transition: border-color .15s, box-shadow .15s;
+    display: block;
+  }
+  .type-card:hover {
+    border-color: var(--brand-600);
+    box-shadow: 0 8px 24px rgba(28, 36, 46, .10);
+  }
+  .type-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--n-800);
+    margin-bottom: 6px;
+  }
+  .type-card p {
+    font-size: 13px;
+    color: var(--n-600);
+  }
+
+  /* --- Раздел «Сохранённые подборки» --- */
+  .selections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .selection-card {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .selection-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .selection-card p {
+    font-size: 13px;
+    color: var(--n-600);
+    line-height: 1.6;
+  }
+  .selection-card .btn {
+    margin-top: auto;
+    text-align: center;
+  }
+
+  /* --- Раздел «Документы» --- */
+  .doc-link {
+    color: var(--brand-600);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .doc-link:hover { text-decoration: underline; }
+
+  footer {
+    background: var(--n-800);
+    color: #fff;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    align-items: start;
+    padding: 28px 60px;
+  }
+
+  .footer-req {
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,.75);
+    justify-self: start;
+  }
+
+  .footer-contacts { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.85); }
+  .footer-contacts a { color: #fff; text-decoration: none; }
+
+  .footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .footer-nav a { color: rgba(255,255,255,.85); text-decoration: none; white-space: nowrap; }
+  .footer-nav a:hover { color: #fff; text-decoration: underline; }
+  .footer-nav.right { justify-self: end; text-align: right; }
+
+  /* ============ Бургер-меню (мобильное) ============ */
+  .burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 0;
+    background: var(--brand-050);
+    border: 1px solid var(--brand-100);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .burger:hover {
+    background: var(--brand-100);
+    border-color: var(--brand-600);
+  }
+  .burger span {
+    display: block;
+    width: 100%;
+    max-width: 20px;
+    height: 2px;
+    background: var(--n-800);
+    border-radius: 2px;
+    transition: transform .2s, opacity .2s;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    padding: 8px 16px 16px;
+  }
+  .mobile-nav a {
+    padding: 12px 4px;
+    font-size: 15px;
+    color: var(--n-800);
+    text-decoration: none;
+    border-bottom: 1px solid var(--n-100);
+  }
+  .mobile-nav a.active { color: var(--brand-600); font-weight: 600; }
+  .mobile-nav.open { display: flex; }
+
+  @media (max-width: 900px) {
+    .burger { display: flex; }
+  }
+
+  @media (max-width: 1100px) {
+    .container { padding: 0 32px; }
+    .footer-inner { padding: 28px 32px; }
+    .search { flex-basis: 150px; }
+    .main-nav { gap: 18px; }
+    .dashboard-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-nav.right { justify-self: start; text-align: left; }
+    .types-grid, .selections-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 900px) {
+    .main-nav { display: none; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .types-grid, .selections-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ Узкие телефоны (до 640px) ============ */
+  /* ============ Таблицы на узких экранах: строки = карточки ============ */
+  @media (max-width: 1100px) {
+    .table-wrapper { overflow: visible; }
+    table { min-width: 0; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr {
+      background: var(--n-0);
+      border: 1px solid var(--n-100);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      padding: 4px 14px;
+    }
+    tbody tr:hover { background: var(--n-0); }
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--n-100);
+      white-space: normal;
+    }
+    td:last-child { border-bottom: none; }
+    td::before {
+      content: attr(data-label);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--n-300);
+      flex-shrink: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+
+    /* Шапка */
+    .search { display: none; }
+    .header-right { gap: 10px; }
+    .btn { padding: 9px 12px; font-size: 12px; }
+    .header-inner { gap: 12px; height: 64px; }
+    .logo { font-size: 16px; gap: 8px; }
+    .logo-name { display: none; }
+    .logo-mark { width: 34px; height: 34px; font-size: 11px; }
+
+    /* Заголовок и крошки */
+    .breadcrumbs { margin: 20px 0 12px; }
+    .page-title { font-size: 22px; margin-bottom: 20px; }
+
+    /* Боковая панель: горизонтальная полоса со свайпом */
+    .dashboard-layout { gap: 20px; margin-bottom: 32px; }
+    .sidebar {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sidebar-link { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+    .btn-exit { margin-top: 0; margin-left: auto; padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+
+
+    .pagination { margin: 20px 0 8px; flex-wrap: wrap; }
+
+    /* Карточки */
+    .type-card, .selection-card { padding: 16px; }
+    .selection-card .btn { width: 100%; }
+
+    /* Подвал */
+    .footer-inner { padding: 24px 16px; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="Главная страница.html" class="logo">
+        <span class="logo-mark">ГТМ</span>
+        <span class="logo-name">ГОРНТЕХМАШ</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="Каталог.html">Каталог</a>
+        <a href="О компании.html">О компании</a>
+        <a href="Страница входа.html" class="active">Личный кабинет</a>
+        <a href="Контакты.html">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="Оставить заявку.html" class="btn btn-primary">Оставить заявку</a>
+        <input type="search" class="search" placeholder="Поиск по каталогу...">
+      </div>
+
+      <button class="burger" id="burgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="Каталог.html">Каталог</a>
+      <a href="О компании.html">О компании</a>
+      <a href="Страница входа.html" class="active">Личный кабинет</a>
+      <a href="Контакты.html">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs">
+        <a href="Главная страница.html">Главная</a>
+        <span class="sep">/</span>
+        <span>Личный кабинет</span>
+      </nav>
+
+      <h1 class="page-title" id="pageTitle">Мои заявки</h1>
+
+      <div class="dashboard-layout">
+
+        <aside class="sidebar">
+          <a href="#" class="sidebar-link" data-section="types">Тип оборудования</a>
+          <a href="#" class="sidebar-link active" data-section="requests">Мои заявки</a>
+          <a href="#" class="sidebar-link" data-section="selections">Сохранённые подборки</a>
+          <a href="#" class="sidebar-link" data-section="docs">Документы (КП, счета)</a>
+          <a href="Страница входа.html" class="btn-exit" style="text-align:center; text-decoration:none;">Выход</a>
+        </aside>
+
+        <div class="content">
+
+          <!-- Раздел: Тип оборудования -->
+          <div class="section-block" id="section-types">
+            <div class="types-grid">
+              <a href="Каталог.html" class="type-card">
+                <h3>Щековые дробилки</h3>
+                <p>Первичное крупное дробление горных пород средней твёрдости.</p>
+              </a>
+              <a href="Каталог.html" class="type-card">
+                <h3>Конусные дробилки</h3>
+                <p>Вторичное дробление, высокая производительность.</p>
+              </a>
+              <a href="Каталог.html" class="type-card">
+                <h3>Роторные дробилки</h3>
+                <p>Ударное дробление строительных материалов и руд.</p>
+              </a>
+              <a href="Каталог.html" class="type-card">
+                <h3>Молотковые дробилки</h3>
+                <p>Мелкое дробление хрупких и мягких материалов.</p>
+              </a>
+              <a href="Каталог.html" class="type-card">
+                <h3>Валовые дробилки</h3>
+                <p>Тонкое дробление и смешивание малопрочных материалов.</p>
+              </a>
+              <a href="Каталог.html" class="type-card">
+                <h3>Мобильные установки</h3>
+                <p>Самоходные комплексы для работы прямо на карьере.</p>
+              </a>
+            </div>
+          </div>
+
+          <!-- Раздел: Мои заявки -->
+          <div class="section-block active-section" id="section-requests">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>№ заявки</th>
+                    <th>Дата</th>
+                    <th>Позиции</th>
+                    <th>Сумма в руб.</th>
+                    <th>Статус</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsBody"></tbody>
+              </table>
+            </div>
+
+            <nav class="pagination" id="requestsPagination"></nav>
+          </div>
+
+          <!-- Раздел: Сохранённые подборки -->
+          <div class="section-block" id="section-selections">
+            <div class="selections-grid">
+              <div class="selection-card">
+                <h3>Карьерный комплекс</h3>
+                <p>Щековая СМД-109, роторная СМД-75 и мобильная установка ГТМ-250. Подобрано 12.11.2026.</p>
+                <a href="Каталог.html" class="btn btn-primary">Открыть в каталоге</a>
+              </div>
+              <div class="selection-card">
+                <h3>Малый передел</h3>
+                <p>Валовая ДВГ-2 и молотковая СМД-97 для участка переработки. Подобрано 20.11.2026.</p>
+                <a href="Каталог.html" class="btn btn-primary">Открыть в каталоге</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Раздел: Документы -->
+          <div class="section-block" id="section-docs">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Документ</th>
+                    <th>Заявка</th>
+                    <th>Дата</th>
+                    <th>Файл</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Документ">Коммерческое предложение</td>
+                    <td data-label="Заявка">3-103</td>
+                    <td data-label="Дата">25.11.2026</td>
+                    <td data-label="Файл"><a href="КП 3-103.pdf" download class="doc-link">Скачать PDF</a></td>
+                  </tr>
+                  <tr>
+                    <td data-label="Документ">Счет на оплату</td>
+                    <td data-label="Заявка">3-105</td>
+                    <td data-label="Дата">25.11.2026</td>
+                    <td data-label="Файл"><a href="Счет 3-105.pdf" download class="doc-link">Скачать PDF</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-req">Реквизиты ИНН / ОГРН, адрес</div>
+      <div class="footer-contacts">
+        Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a><br>
+        E-mail: <a href="mailto:info@example.ru">info@example.ru</a>
+      </div>
+      <nav class="footer-nav">
+        <a href="Каталог.html">Каталог</a>
+        <a href="О компании.html">О компании</a>
+        <a href="Страница входа.html">Личный кабинет</a>
+        <a href="Контакты.html">Контакты</a>
+      </nav>
+      <nav class="footer-nav right">
+        <a href="Сертификат ТР ТС.pdf">Сертификаты</a>
+        <a href="#">Политика конфиденциальности</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // ============ Бургер-меню ============
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    burgerBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      burgerBtn.classList.toggle('open');
+    });
+
+    // ============ Данные заявок ============
+    const STATUSES = {
+      'Новая':       'status-new',
+      'В работе':    'status-work',
+      'КП выставлено': 'status-kp',
+      'Отгружено':   'status-shipped',
+      'Завершена':   'status-done'
+    };
+
+    const requests = [];
+    const statuses = ['Новая', 'В работе', 'КП выставлено', 'Отгружено', 'Завершена'];
+    let seed = 0;
+    for (let i = 1; i <= 27; i++) {
+      const day = ((i - 1) % 27) + 1;
+      const positions = (i % 3) + 1;
+      const amount = (i % 4 === 0) ? null : (1200000 + (i * 730000) % 9000000);
+      requests.push({
+        num: '3-' + (100 + i),
+        date: String(day).padStart(2, '0') + '.11.2026',
+        pos: positions,
+        amount: amount,
+        status: statuses[i % 5]
+      });
+    }
+
+    const PAGE_SIZE = 10;
+    const body = document.getElementById('requestsBody');
+    const pag = document.getElementById('requestsPagination');
+    let page = 1;
+
+    function renderRequests() {
+      const pages = Math.max(1, Math.ceil(requests.length / PAGE_SIZE));
+      if (page > pages) page = pages;
+
+      body.innerHTML = '';
+      requests
+        .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+        .forEach(r => {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td data-label="№ заявки">' + r.num + '</td>' +
+            '<td data-label="Дата">' + r.date + '</td>' +
+            '<td data-label="Позиции">' + r.pos + ' позиции</td>' +
+            '<td data-label="Сумма">' + (r.amount === null ? '— руб.' : r.amount.toLocaleString('ru-RU') + ' руб.') + '</td>' +
+            '<td data-label="Статус"><span class="status-badge ' + STATUSES[r.status] + '">' + r.status + '</span></td>';
+          body.appendChild(tr);
+        });
+
+      pag.innerHTML = '';
+      if (pages > 1) {
+        const makeBtn = (label, target, active) => {
+          const btn = document.createElement('a');
+          btn.href = '#';
+          btn.className = 'page-btn' + (active ? ' active' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', e => {
+            e.preventDefault();
+            page = target;
+            renderRequests();
+          });
+          pag.appendChild(btn);
+        };
+        makeBtn('‹', Math.max(1, page - 1), false);
+        for (let i = 1; i <= pages; i++) makeBtn(i, i, i === page);
+        makeBtn('›', Math.min(pages, page + 1), false);
+      }
+    }
+
+    // ============ Переключение разделов ============
+    const pageTitle = document.getElementById('pageTitle');
+    const SECTION_TITLES = {
+      'types': 'Тип оборудования',
+      'requests': 'Мои заявки',
+      'selections': 'Сохранённые подборки',
+      'docs': 'Документы (КП, счета)'
+    };
+
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.section-block').forEach(s => s.classList.remove('active-section'));
+
+        link.classList.add('active');
+        const id = 'section-' + link.dataset.section;
+        document.getElementById(id).classList.add('active-section');
+        pageTitle.textContent = SECTION_TITLES[link.dataset.section];
+      });
+    });
+
+    renderRequests();
+  </script>
+
+</body>
+</html>
+

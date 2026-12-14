@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Роторная дробилка СМД-75 — ГТМ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ Дизайн-система ============ */
+  :root {
+    --brand-600: #2E5FB7;
+    --brand-700: #244A8F;
+    --brand-800: #1C396E;
+    --brand-100: #E8EEF9;
+    --brand-050: #F0F4FA;
+    --n-0:   #FFFFFF;
+    --n-50:  #F6F7F9;
+    --n-100: #E3E7EC;
+    --n-300: #9AA3AE;
+    --n-600: #5A6472;
+    --n-800: #1C242E;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scrollbar-gutter: stable; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--n-800);
+    background: var(--n-50);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, .logo { font-family: 'Montserrat', Arial, sans-serif; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    width: 100%;
+  }
+
+  main { flex: 1; }
+
+  /* ============ Шапка ============ */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    width: 100%;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 72px;
+    min-width: 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    color: var(--n-800);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--brand-600);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .main-nav a {
+    font-size: 14px;
+    color: var(--n-600);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .main-nav a:hover { color: var(--brand-600); }
+  .main-nav a.active {
+    color: var(--brand-600);
+    font-weight: 600;
+    border-bottom-color: var(--brand-600);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .search {
+    flex: 0 1 200px;
+    min-width: 130px;
+    height: 40px;
+    border: 1px solid var(--n-100);
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--n-800);
+    background: var(--n-50);
+    outline: none;
+  }
+  .search::placeholder { color: var(--n-300); }
+  .search:focus { border-color: var(--brand-600); background: #fff; }
+
+  /* ============ Бургер-меню (мобильное) ============ */
+  .burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 0;
+    background: var(--brand-050);
+    border: 1px solid var(--brand-100);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .burger:hover {
+    background: var(--brand-100);
+    border-color: var(--brand-600);
+  }
+  .burger span {
+    display: block;
+    width: 100%;
+    max-width: 20px;
+    height: 2px;
+    background: var(--n-800);
+    border-radius: 2px;
+    transition: transform .2s, opacity .2s;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    padding: 8px 16px 16px;
+  }
+  .mobile-nav a {
+    padding: 12px 4px;
+    font-size: 15px;
+    color: var(--n-800);
+    text-decoration: none;
+    border-bottom: 1px solid var(--n-100);
+  }
+  .mobile-nav a.active { color: var(--brand-600); font-weight: 600; }
+  .mobile-nav.open { display: flex; }
+
+  /* ============ Кнопки ============ */
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--brand-600); color: #fff; }
+  .btn-primary:hover { background: var(--brand-700); }
+  .btn-primary:active { background: var(--brand-800); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--brand-600);
+    border-color: var(--brand-100);
+    padding: 10px 16px;
+  }
+  .btn-ghost:hover {
+    background: var(--brand-050);
+    border-color: var(--brand-600);
+    color: var(--brand-600);
+  }
+
+  /* ============ Хлебные крошки и заголовок ============ */
+  .breadcrumbs {
+    margin: 24px 0 16px;
+    font-size: 13px;
+    color: var(--n-300);
+  }
+  .breadcrumbs a { color: var(--n-300); text-decoration: none; }
+  .breadcrumbs a:hover { color: var(--brand-600); }
+  .breadcrumbs .sep { margin: 0 8px; }
+
+  .page-title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+
+  /* ============ Карточка товара ============ */
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 48px;
+  }
+
+  .product-image-wrap {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 8px;
+  }
+  .product-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--n-50);
+  }
+
+  .price-block {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .price-label {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--n-600);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .price-block .btn-primary {
+    display: block;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .price-block .btn-ghost {
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .stock-status {
+    font-size: 13px;
+    color: #2E9E4F;
+    margin-bottom: 20px;
+  }
+
+  .spec-caption {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--n-800);
+    margin-bottom: 4px;
+  }
+
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .specs-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--n-100);
+    font-size: 14px;
+  }
+  .specs-table td:first-child { color: var(--n-600); }
+  .specs-table td:last-child {
+    text-align: right;
+    color: var(--n-800);
+  }
+  .specs-table tr:last-child td { border-bottom: none; }
+
+  /* ============ Табы ============ */
+  .tabs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--n-100);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--n-600);
+    cursor: pointer;
+    font-family: inherit;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab-btn.active {
+    color: var(--brand-600);
+    font-weight: 600;
+    border-bottom-color: var(--brand-600);
+  }
+  .tab-btn:hover:not(.active) { color: var(--brand-600); }
+
+  .tab-content {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 24px;
+    min-height: 120px;
+  }
+
+  .tab-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--n-600);
+  }
+
+  /* ============ Похожие товары ============ */
+  .similar-products { margin-bottom: 48px; }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 24px rgba(28, 36, 46, .10);
+    border-color: var(--brand-600);
+  }
+
+  .similar-img {
+    height: 180px;
+    border-radius: 8px;
+    background: var(--n-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .similar-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .product-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .product-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .product-actions .btn { padding: 9px 16px; font-size: 13px; }
+
+  .product-more {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-600);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .product-more:hover { text-decoration: underline; }
+
+  /* ============ Подвал ============ */
+  footer {
+    background: var(--n-800);
+    color: #fff;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    align-items: start;
+    padding: 28px 60px;
+  }
+
+  .footer-req {
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,.75);
+    justify-self: start;
+  }
+
+  .footer-contacts { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.85); }
+  .footer-contacts a { color: #fff; text-decoration: none; }
+
+  .footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .footer-nav a { color: rgba(255,255,255,.85); text-decoration: none; white-space: nowrap; }
+  .footer-nav a:hover { color: #fff; text-decoration: underline; }
+  .footer-nav.right { justify-self: end; text-align: right; }
+
+  /* ============ Адаптив ============ */
+  @media (max-width: 1100px) {
+    .container { padding: 0 32px; }
+    .footer-inner { padding: 28px 32px; }
+    .search { flex-basis: 150px; }
+    .main-nav { gap: 18px; }
+    .product-layout { grid-template-columns: 1fr; gap: 32px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 900px) {
+    .main-nav { display: none; }
+    .burger { display: flex; }
+    .products-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ============ Узкие телефоны (до 640px) ============ */
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+
+    /* Шапка: прячем поиск и слово в логотипе, остаётся ГТМ + кнопка + бургер */
+    .search { display: none; }
+    .logo-name { display: none; }
+    .header-right { gap: 10px; }
+    .btn { padding: 9px 12px; font-size: 12px; }
+    .header-inner { gap: 12px; height: 64px; }
+    .logo { font-size: 16px; }
+    .logo-mark { width: 34px; height: 34px; font-size: 11px; }
+
+    /* Заголовок */
+    .breadcrumbs { margin-top: 20px; }
+    .page-title { font-size: 24px; margin-bottom: 20px; }
+
+    /* Карточка товара */
+    .product-layout { margin-bottom: 36px; }
+    .product-image-wrap { padding: 6px; }
+    .price-block { padding: 20px 16px; }
+    .price-block .btn-primary,
+    .price-block .btn-ghost { width: 100%; }
+    .specs-table td { padding: 10px 0; font-size: 13px; }
+
+    /* Табы */
+    .tab-content { padding: 20px 16px; }
+
+    /* Похожие товары */
+    .section-title { font-size: 20px; margin-bottom: 16px; }
+    .similar-img { height: 150px; }
+    .product-card { padding: 14px; }
+    .product-actions { justify-content: center; }
+
+    /* Подвал */
+    .footer-inner { padding: 24px 16px; grid-template-columns: 1fr; gap: 20px; }
+    .footer-nav.right { justify-self: start; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="container header-inner">
+      <a href="Главная страница.html" class="logo">
+        <span class="logo-mark">ГТМ</span>
+        <span class="logo-name">ГОРНТЕХМАШ</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="Каталог.html">Каталог</a>
+        <a href="О компании.html">О компании</a>
+        <a href="Страница входа.html">Личный кабинет</a>
+        <a href="Контакты.html">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="Оставить заявку.html" class="btn btn-primary">Оставить заявку</a>
+        <input type="search" class="search" placeholder="Поиск по каталогу...">
+      </div>
+
+      <button class="burger" id="burgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="Каталог.html" class="active">Каталог</a>
+      <a href="О компании.html">О компании</a>
+      <a href="Страница входа.html">Личный кабинет</a>
+      <a href="Контакты.html">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Хлебные крошки -->
+      <nav class="breadcrumbs">
+        <a href="Главная страница.html">Главная</a>
+        <span class="sep">/</span>
+        <a href="Каталог.html">Каталог</a>
+        <span class="sep">/</span>
+        <span>Роторная дробилка СМД-75</span>
+      </nav>
+
+      <h1 class="page-title">Роторная дробилка СМД-75</h1>
+
+      <!-- Фото + цена -->
+      <div class="product-layout">
+
+        <!-- Зона под картинку -->
+        <div class="product-image-wrap">
+          <img src="img/дробилка 3.webp" alt="Роторная дробилка СМД-75" class="product-image">
+        </div>
+
+        <!-- Цена и заявка -->
+        <aside class="price-block">
+          <span class="price-label">9 300 000 ₽</span>
+
+          <a href="Оставить заявку.html" class="btn btn-primary">Оставить заявку</a>
+          <a href="Страница входа.html" class="btn btn-ghost">В корзину подборки</a>
+
+          <div class="stock-status">В наличии на складе · Отгрузка от 5 дней</div>
+
+          <div class="spec-caption">Ключевые характеристики</div>
+          <table class="specs-table">
+            <tbody>
+              <tr>
+                <td>Производительность</td>
+                <td>120–280 м3/ч</td>
+              </tr>
+              <tr>
+                <td>Мощность привода</td>
+                <td>160 кВт</td>
+              </tr>
+              <tr>
+                <td>Диаметр ротора</td>
+                <td>1 100 мм</td>
+              </tr>
+              <tr>
+                <td>Фракция на выходе</td>
+                <td>до 60 мм</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+
+      </div>
+
+      <!-- Табы -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="desc">Описание</button>
+        <button class="tab-btn" data-tab="specs">Характеристики</button>
+        <button class="tab-btn" data-tab="docs">Документация</button>
+      </div>
+
+      <div id="tab-desc" class="tab-content">
+        <p>Роторная дробилка СМД-75 предназначена для среднего и мелкого дробления пород средней твёрдости: известняка, доломита, гранита, гравия и строительных отходов. Принцип работы основан на ударном воздействии бил вращающегося ротора на материал — это обеспечивает высокую степень измельчения и кубовидную форму продукта, что особенно важно при производстве щебня. Отбойные плиты регулируются без разборки корпуса, что упрощает перенастройку под требуемую фракцию и сокращает время обслуживания.</p>
+      </div>
+      <div id="tab-specs" class="tab-content" style="display:none;">
+        <p>Полные технические характеристики: производительность 120–280 м3/ч в зависимости от влажности и крупности исходного материала, мощность привода 160 кВт, диаметр ротора 1 100 мм, частота вращения ротора — по паспорту изделия, максимальная крупность питания и регулируемая фракция на выходе до 60 мм, габариты и масса — по паспорту изделия.</p>
+      </div>
+      <div id="tab-docs" class="tab-content" style="display:none;">
+        <p>Паспорт изделия, руководство по эксплуатации и сертификаты соответствия — доступны для скачивания по запросу менеджера.</p>
+      </div>
+
+      <!-- Похожие товары -->
+      <section class="similar-products">
+        <h2 class="section-title">Похожие товары</h2>
+        <div class="products-grid">
+
+          <div class="product-card">
+            <div class="similar-img"><img src="img/Дробилка 11.webp" alt="Похожая дробилка 1"></div>
+            <h3>Номер товара</h3>
+            <div class="product-actions">
+              <a href="Страница входа.html" class="btn btn-primary">В подборку</a>
+              <a href="#" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="similar-img"><img src="img/Дробилка 12.webp" alt="Похожая дробилка 2"></div>
+            <h3>Номер товара</h3>
+            <div class="product-actions">
+              <a href="Страница входа.html" class="btn btn-primary">В подборку</a>
+              <a href="#" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="similar-img"><img src="img/Дробилка 14.webp" alt="Похожая дробилка 3"></div>
+            <h3>Номер товара</h3>
+            <div class="product-actions">
+              <a href="Страница входа.html" class="btn btn-primary">В подборку</a>
+              <a href="#" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-req">Реквизиты ИНН / ОГРН, адрес</div>
+      <div class="footer-contacts">
+        Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a><br>
+        E-mail: <a href="mailto:info@example.ru">info@example.ru</a>
+      </div>
+      <nav class="footer-nav">
+        <a href="Каталог.html">Каталог</a>
+        <a href="О компании.html">О компании</a>
+        <a href="Страница входа.html">Личный кабинет</a>
+        <a href="Контакты.html">Контакты</a>
+      </nav>
+      <nav class="footer-nav right">
+        <a href="Сертификат ТР ТС.pdf" download>Сертификаты</a>
+        <a href="#">Политика конфиденциальности</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // ============ Бургер-меню ============
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    burgerBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      burgerBtn.classList.toggle('open');
+    });
+
+    // Переключение табов
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).style.display = 'block';
+      });
+    });
+  </script>
+
+</body>
+</html>

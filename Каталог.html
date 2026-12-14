@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГТМ — каталог дробильного оборудования</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ Дизайн-система ============ */
+  :root {
+    --brand-600: #2E5FB7;
+    --brand-700: #244A8F;
+    --brand-800: #1C396E;
+    --brand-100: #E8EEF9;
+    --brand-050: #F0F4FA;
+    --n-0:   #FFFFFF;
+    --n-50:  #F6F7F9;
+    --n-100: #E3E7EC;
+    --n-300: #9AA3AE;
+    --n-600: #5A6472;
+    --n-800: #1C242E;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* Всегда резервируем место под скроллбар — страницы не «прыгают» по ширине */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--n-800);
+    background: var(--n-50);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, .logo { font-family: 'Montserrat', Arial, sans-serif; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    width: 100%;
+  }
+
+  main { flex: 1; }
+
+  /* ============ Шапка ============ */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    width: 100%;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 72px;
+    min-width: 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    color: var(--n-800);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--brand-600);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto;
+  }
+
+  .main-nav a {
+    font-size: 14px;
+    color: var(--n-600);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .main-nav a:hover { color: var(--brand-600); }
+  .main-nav a.active {
+    color: var(--brand-600);
+    font-weight: 600;
+    border-bottom-color: var(--brand-600);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .search {
+    flex: 0 1 200px;
+    min-width: 130px;
+    height: 40px;
+    border: 1px solid var(--n-100);
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--n-800);
+    background: var(--n-50);
+    outline: none;
+  }
+  .search::placeholder { color: var(--n-300); }
+  .search:focus { border-color: var(--brand-600); background: #fff; }
+
+  /* ============ Бургер-меню (мобильное) ============ */
+  .burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 0;
+    background: var(--brand-050);
+    border: 1px solid var(--brand-100);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .burger:hover {
+    background: var(--brand-100);
+    border-color: var(--brand-600);
+  }
+  .burger span {
+    display: block;
+    width: 100%;
+    max-width: 20px;
+    height: 2px;
+    background: var(--n-800);
+    border-radius: 2px;
+    transition: transform .2s, opacity .2s;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    padding: 8px 16px 16px;
+  }
+  .mobile-nav a {
+    padding: 12px 4px;
+    font-size: 15px;
+    color: var(--n-800);
+    text-decoration: none;
+    border-bottom: 1px solid var(--n-100);
+  }
+  .mobile-nav a.active { color: var(--brand-600); font-weight: 600; }
+  .mobile-nav.open { display: flex; }
+
+  /* ============ Кнопки ============ */
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--brand-600); color: #fff; }
+  .btn-primary:hover { background: var(--brand-700); }
+  .btn-primary:active { background: var(--brand-800); }
+
+  .btn-invert { background: #fff; color: var(--brand-600); border-color: #fff; }
+  .btn-invert:hover { background: var(--brand-100); border-color: var(--brand-100); }
+
+  .btn-ghost { background: transparent; color: var(--brand-600); border-color: transparent; }
+  .btn-ghost:hover { border-color: var(--brand-100); background: var(--brand-050); }
+
+  /* ============ Хлебные крошки и заголовок ============ */
+  .breadcrumbs {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--n-300);
+  }
+  .breadcrumbs a { color: var(--n-300); text-decoration: none; }
+  .breadcrumbs a:hover { color: var(--brand-600); }
+  .breadcrumbs .sep { margin: 0 8px; }
+  .breadcrumbs .current { color: var(--n-600); }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 12px 0 28px;
+  }
+
+  /* ============ Каталог: фильтр + сетка ============ */
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 40px;
+  }
+
+  /* Кнопка раскрытия фильтра (видна только на мобильных) */
+  .filter-toggle { display: none; margin-bottom: 16px; }
+
+  /* --- Фильтр --- */
+  .filter {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 24px;
+    position: sticky;
+    top: 96px;
+  }
+
+  .filter h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .filter-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--n-600);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check input { display: none; }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--n-300);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, border-color .15s;
+  }
+  .check-box svg { opacity: 0; transition: opacity .15s; }
+  .check input:checked + .check-box {
+    background: var(--brand-600);
+    border-color: var(--brand-600);
+  }
+  .check input:checked + .check-box svg { opacity: 1; }
+  .check:hover .check-box { border-color: var(--brand-600); }
+
+  .filter-divider {
+    height: 1px;
+    background: var(--n-100);
+    margin: 20px 0;
+  }
+
+  /* --- Слайдер производительности (рабочий) --- */
+  .range-wrap { margin-bottom: 24px; }
+
+  .range-track {
+    position: relative;
+    height: 18px;
+    margin: 6px 0 8px;
+  }
+
+  .range-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    background: var(--n-100);
+  }
+
+  .range-fill {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    background: var(--brand-600);
+    left: 0;
+    right: 0;
+  }
+
+  .range-track input[type="range"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+    outline: none;
+  }
+
+  .range-track input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--brand-600);
+    border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(28, 36, 46, .25);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .range-track input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--brand-600);
+    border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(28, 36, 46, .25);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .range-value {
+    font-size: 13px;
+    color: var(--n-600);
+  }
+
+  /* --- Цена --- */
+  .price-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .price-inputs input {
+    height: 42px;
+    border: 1px solid var(--n-100);
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--n-800);
+    background: var(--n-50);
+    outline: none;
+    width: 100%;
+  }
+  .price-inputs input::placeholder { color: var(--n-300); }
+  .price-inputs input:focus { border-color: var(--brand-600); background: #fff; }
+
+  .filter-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .filter-actions .btn { padding: 10px 18px; }
+
+  /* --- Сетка товаров --- */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 24px rgba(28, 36, 46, .10);
+    border-color: var(--brand-600);
+  }
+
+  .product-img {
+    height: 180px;
+    border-radius: 8px;
+    background: var(--n-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .product-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .product-type {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brand-600);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .product-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .product-specs {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: var(--n-50);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--n-600);
+  }
+  .product-specs b { color: var(--n-800); font-weight: 500; }
+
+  .product-price {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--n-800);
+    margin-bottom: 12px;
+  }
+
+  .product-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .product-actions .btn { padding: 9px 16px; font-size: 13px; }
+
+  .product-more {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-600);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .product-more:hover { text-decoration: underline; }
+
+  /* ============ Пустой результат ============ */
+  .empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--n-600);
+    background: var(--n-0);
+    border: 1px dashed var(--n-300);
+    border-radius: var(--radius);
+  }
+
+  /* ============ Пагинация ============ */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 48px;
+  }
+
+  .page-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--n-600);
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .page-btn:hover { border-color: var(--brand-600); color: var(--brand-600); }
+  .page-btn.active {
+    background: var(--brand-600);
+    border-color: var(--brand-600);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ============ Подвал ============ */
+  footer {
+    background: var(--n-800);
+    color: #fff;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    align-items: start;
+    padding: 28px 60px;
+  }
+
+  .footer-req {
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,.75);
+    justify-self: start;
+  }
+
+  .footer-contacts { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.85); }
+  .footer-contacts a { color: #fff; text-decoration: none; }
+
+  .footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .footer-nav a { color: rgba(255,255,255,.85); text-decoration: none; white-space: nowrap; }
+  .footer-nav a:hover { color: #fff; text-decoration: underline; }
+  .footer-nav.right { justify-self: end; text-align: right; }
+
+  /* ============ Адаптив ============ */
+  @media (max-width: 1100px) {
+    .container { padding: 0 32px; }
+    .footer-inner { padding: 28px 32px; grid-template-columns: 1fr 1fr; }
+    .footer-nav.right { justify-self: start; text-align: left; }
+    .search { flex-basis: 150px; }
+    .main-nav { gap: 18px; }
+    .products { grid-template-columns: repeat(2, 1fr); }
+    .catalog-layout { grid-template-columns: 240px 1fr; gap: 24px; }
+  }
+
+  @media (max-width: 900px) {
+    .main-nav { display: none; }
+    .burger { display: flex; }
+    .products { grid-template-columns: 1fr; }
+    .catalog-layout { grid-template-columns: 1fr; }
+    .filter { position: static; }
+
+    /* Фильтр сворачивается в кнопку */
+    .filter-toggle { display: inline-block; }
+    .filter { display: none; }
+    .filter.open { display: block; }
+
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ============ Узкие телефоны (до 640px) ============ */
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+
+    /* Шапка: прячем поиск и название логотипа, ужимаем кнопку */
+    .search { display: none; }
+    .logo-name { display: none; }
+    .header-right { gap: 10px; }
+    .btn { padding: 9px 14px; font-size: 13px; }
+    .header-inner { gap: 12px; height: 64px; }
+    .logo-mark { width: 34px; height: 34px; font-size: 11px; }
+    .mobile-nav { padding: 8px 16px 16px; }
+
+    /* Хлебные крошки и заголовок */
+    .breadcrumbs { margin-top: 20px; font-size: 12px; }
+    .page-title { font-size: 22px; margin: 10px 0 20px; }
+
+    /* Фильтр */
+    .filter-toggle { width: 100%; text-align: center; }
+    .filter { padding: 20px; }
+
+    /* Карточки товара */
+    .products { gap: 16px; }
+    .product-card { padding: 14px; }
+    .product-img { height: 150px; }
+    .product-price { font-size: 17px; }
+    .product-actions { flex-wrap: wrap; justify-content: center; }
+    .product-actions .btn { padding: 10px 14px; }
+    .product-more { padding: 8px 4px; }
+
+    /* Пустой результат */
+    .empty-state { padding: 40px 16px; font-size: 14px; }
+
+    /* Подвал */
+    .footer-inner { padding: 24px 16px; grid-template-columns: 1fr; gap: 20px; }
+    .footer-nav.right { justify-self: start; text-align: left; }
+  }
+
+  /* На всякий случай: если JS вдруг отключён */
+  @media (prefers-reduced-motion: reduce) {
+    .burger span, .check-box svg, .check-box { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="container header-inner">
+      <a href="Главная страница.html" class="logo">
+        <span class="logo-mark">ГТМ</span>
+        <span class="logo-name">ГОРНТЕХМАШ</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="Каталог.html" class="active">Каталог</a>
+        <a href="О компании.html">О компании</a>
+        <a href="Страница входа.html">Личный кабинет</a>
+        <a href="Контакты.html">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="Оставить заявку.html" class="btn btn-primary">Оставить заявку</a>
+        <input type="search" class="search" placeholder="Поиск по каталогу...">
+        <button class="burger" id="burgerBtn" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="Каталог.html" class="active">Каталог</a>
+      <a href="О компании.html">О компании</a>
+      <a href="Страница входа.html">Личный кабинет</a>
+      <a href="Контакты.html">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Хлебные крошки -->
+      <nav class="breadcrumbs">
+        <a href="Главная страница.html">Главная</a>
+        <span class="sep">/</span>
+        <span class="current">Каталог</span>
+      </nav>
+
+      <h1 class="page-title">Дробильное оборудование</h1>
+
+      <!-- Кнопка раскрытия фильтра (только мобильные) -->
+      <button class="btn btn-ghost filter-toggle" id="filterToggle" type="button">Показать фильтры</button>
+
+      <!-- Каталог: фильтр + товары -->
+      <div class="catalog-layout">
+
+        <!-- Фильтр -->
+        <aside class="filter" id="filterPanel">
+          <h3>Подбор по параметрам</h3>
+
+          <div class="filter-label">Тип оборудования</div>
+          <div class="check-group">
+            <label class="check">
+              <input type="checkbox" data-type="щековая">
+              <span class="check-box">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                  <path d="M1 5L4.5 8.5L11 1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Щековые
+            </label>
+            <label class="check">
+              <input type="checkbox" data-type="конусная">
+              <span class="check-box">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                  <path d="M1 5L4.5 8.5L11 1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Конусные
+            </label>
+            <label class="check">
+              <input type="checkbox" data-type="роторная">
+              <span class="check-box">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                  <path d="M1 5L4.5 8.5L11 1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Роторные
+            </label>
+            <label class="check">
+              <input type="checkbox" data-type="молотковая">
+              <span class="check-box">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                  <path d="M1 5L4.5 8.5L11 1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Молотковые
+            </label>
+            <label class="check">
+              <input type="checkbox" data-type="валовая">
+              <span class="check-box">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                  <path d="M1 5L4.5 8.5L11 1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Валовые
+            </label>
+            <label class="check">
+              <input type="checkbox" data-type="мобильная">
+              <span class="check-box">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                  <path d="M1 5L4.5 8.5L11 1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Мобильные
+            </label>
+          </div>
+
+          <div class="filter-divider"></div>
+
+          <div class="range-wrap">
+            <div class="filter-label">Производительность, м3/ч</div>
+            <div class="range-track">
+              <div class="range-line"></div>
+              <div class="range-fill" id="rangeFill"></div>
+              <input type="range" id="rangeMin" min="0" max="350" step="5" value="30">
+              <input type="range" id="rangeMax" min="0" max="350" step="5" value="350">
+            </div>
+            <div class="range-value" id="rangeValue">От 30 до 350</div>
+          </div>
+
+          <div class="filter-divider"></div>
+
+          <div class="filter-label">Цена, руб.</div>
+          <div class="price-inputs">
+            <input type="text" id="priceMin" placeholder="От 1 000 000">
+            <input type="text" id="priceMax" placeholder="До 15 000 000">
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn btn-primary" id="applyBtn" type="button">Применить</button>
+            <button class="btn btn-ghost" id="resetBtn" type="button">Сбросить</button>
+          </div>
+        </aside>
+
+        <!-- Сетка товаров -->
+        <div class="products" id="productsGrid">
+
+          <div class="product-card" data-type="щековая" data-perf="20-90" data-price="4850000">
+            <div class="product-img"><img src="img/дробилка 10.webp" alt="Дробилка щековая"></div>
+            <div class="product-type">Щековая дробилка</div>
+            <h3>СМД-109</h3>
+            <ul class="product-specs">
+              <li>Производительность: <b>20–90 м³/ч</b></li>
+              <li>Мощность двигателя: <b>75 кВт</b></li>
+              <li>Фракция на выходе: <b>до 100 мм</b></li>
+            </ul>
+            <div class="product-price">4 850 000 ₽</div>
+            <div class="product-actions">
+              <a href="Личный кабинет.html" class="btn btn-primary">В подборку</a>
+              <a href="Карточка товара.html" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-type="роторная" data-perf="120-280" data-price="9300000">
+            <div class="product-img"><img src="img/дробилка 3.webp" alt="Дробилка роторная"></div>
+            <div class="product-type">Роторная дробилка</div>
+            <h3>СМД-75</h3>
+            <ul class="product-specs">
+              <li>Производительность: <b>120–280 м³/ч</b></li>
+              <li>Мощность двигателя: <b>160 кВт</b></li>
+              <li>Фракция на выходе: <b>до 60 мм</b></li>
+            </ul>
+            <div class="product-price">9 300 000 ₽</div>
+            <div class="product-actions">
+              <a href="Личный кабинет.html" class="btn btn-primary">В подборку</a>
+              <a href="Карточка товара 2.html" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-type="конусная" data-perf="160-420" data-price="14700000">
+            <div class="product-img"><img src="img/Дробилка 4.webp" alt="Дробилка конусная"></div>
+            <div class="product-type">Конусная дробилка</div>
+            <h3>КМД-2200</h3>
+            <ul class="product-specs">
+              <li>Производительность: <b>160–420 м³/ч</b></li>
+              <li>Мощность двигателя: <b>250 кВт</b></li>
+              <li>Фракция на выходе: <b>до 50 мм</b></li>
+            </ul>
+            <div class="product-price">14 700 000 ₽</div>
+            <div class="product-actions">
+              <a href="Личный кабинет.html" class="btn btn-primary">В подборку</a>
+              <a href="Карточка товара 3.html" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-type="молотковая" data-perf="40-140" data-price="6200000">
+            <div class="product-img"><img src="img/Дробилка 5.webp" alt="Дробилка молотковая"></div>
+            <div class="product-type">Молотковая дробилка</div>
+            <h3>СМД-97</h3>
+            <ul class="product-specs">
+              <li>Производительность: <b>40–140 м³/ч</b></li>
+              <li>Мощность двигателя: <b>110 кВт</b></li>
+              <li>Фракция на выходе: <b>до 40 мм</b></li>
+            </ul>
+            <div class="product-price">6 200 000 ₽</div>
+            <div class="product-actions">
+              <a href="#" class="btn btn-primary">В подборку</a>
+              <a href="#" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-type="валовая" data-perf="10-45" data-price="2150000">
+            <div class="product-img"><img src="img/Дробилка 6.webp" alt="Дробилка валовая"></div>
+            <div class="product-type">Валовая дробилка</div>
+            <h3>ДВГ-2</h3>
+            <ul class="product-specs">
+              <li>Производительность: <b>10–45 м³/ч</b></li>
+              <li>Мощность двигателя: <b>30 кВт</b></li>
+              <li>Фракция на выходе: <b>до 30 мм</b></li>
+            </ul>
+            <div class="product-price">2 150 000 ₽</div>
+            <div class="product-actions">
+              <a href="#" class="btn btn-primary">В подборку</a>
+              <a href="#" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-type="мобильная" data-perf="60-250" data-price="11900000">
+            <div class="product-img"><img src="img/Дробилка 7.webp" alt="Дробилка мобильная"></div>
+            <div class="product-type">Мобильная дробильная установка</div>
+            <h3>ГТМ-250</h3>
+            <ul class="product-specs">
+              <li>Производительность: <b>60–250 м³/ч</b></li>
+              <li>Мощность двигателя: <b>220 кВт</b></li>
+              <li>Фракция на выходе: <b>до 80 мм</b></li>
+            </ul>
+            <div class="product-price">11 900 000 ₽</div>
+            <div class="product-actions">
+              <a href="#" class="btn btn-primary">В подборку</a>
+              <a href="#" class="product-more">Подробнее &rarr;</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Пустой результат фильтра -->
+      <div class="empty-state" id="emptyState" style="display:none">
+        По заданным параметрам ничего не найдено — попробуйте изменить фильтр.
+      </div>
+
+      <!-- Пагинация: генерируется скриптом -->
+      <nav class="pagination" id="pagination"></nav>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-req">Реквизиты ИНН / ОГРН, адрес</div>
+      <div class="footer-contacts">
+        Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a><br>
+        E-mail: <a href="mailto:info@example.ru">info@example.ru</a>
+      </div>
+      <nav class="footer-nav">
+        <a href="Каталог.html">Каталог</a>
+        <a href="О компании.html">О компании</a>
+        <a href="Страница входа.html">Личный кабинет</a>
+        <a href="Контакты.html">Контакты</a>
+      </nav>
+      <nav class="footer-nav right">
+        <a href="Сертификат ТР ТС.pdf">Сертификаты</a>
+        <a href="#">Политика конфиденциальности</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // ============ Бургер-меню ============
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    burgerBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      burgerBtn.classList.toggle('open');
+    });
+
+    // ============ Раскрытие фильтра на мобильных ============
+    const filterToggle = document.getElementById('filterToggle');
+    const filterPanel = document.getElementById('filterPanel');
+
+    filterToggle.addEventListener('click', () => {
+      const open = filterPanel.classList.toggle('open');
+      filterToggle.textContent = open ? 'Скрыть фильтры' : 'Показать фильтры';
+    });
+
+    // ============ Двойной слайдер производительности ============
+    const rangeMin = document.getElementById('rangeMin');
+    const rangeMax = document.getElementById('rangeMax');
+    const rangeFill = document.getElementById('rangeFill');
+    const rangeValue = document.getElementById('rangeValue');
+
+    const MAX_LIMIT = +rangeMin.max;
+
+    function updateRange() {
+      let a = +rangeMin.value;
+      let b = +rangeMax.value;
+
+      if (a > b) {
+        if (document.activeElement === rangeMin) {
+          a = b;
+          rangeMin.value = a;
+        } else {
+          b = a;
+          rangeMax.value = b;
+        }
+      }
+
+      rangeFill.style.left  = (a / MAX_LIMIT * 100) + '%';
+      rangeFill.style.right = (100 - b / MAX_LIMIT * 100) + '%';
+      rangeValue.textContent = 'От ' + a + ' до ' + b;
+    }
+
+    // ============ Фильтрация + пагинация ============
+    const PAGE_SIZE = 6; // поменяй на 3, чтобы проверить пагинацию
+
+    const grid = document.getElementById('productsGrid');
+    const cards = Array.from(grid.querySelectorAll('.product-card'));
+    const pagination = document.getElementById('pagination');
+    const emptyState = document.getElementById('emptyState');
+    const priceFromInput = document.getElementById('priceMin');
+    const priceToInput = document.getElementById('priceMax');
+
+    let currentPage = 1;
+    let currentFiltered = cards.slice();
+
+    function getNum(str) {
+      return parseFloat(String(str).replace(/\s/g, '').replace(',', '.')) || 0;
+    }
+
+    function getFiltered() {
+      const types = Array.from(document.querySelectorAll('.check input:checked'))
+        .map(cb => cb.dataset.type);
+      const perfMin = +rangeMin.value;
+      const perfMax = +rangeMax.value;
+      const priceFrom = getNum(priceFromInput.value);
+      const priceToRaw = getNum(priceToInput.value);
+      const priceTo = priceToRaw > 0 ? priceToRaw : Infinity;
+
+      return cards.filter(card => {
+        if (types.length && !types.includes(card.dataset.type)) return false;
+
+        const [lo, hi] = card.dataset.perf.split('-').map(Number);
+        if (hi < perfMin || lo > perfMax) return false;
+
+        const price = +card.dataset.price;
+        if (price < priceFrom || price > priceTo) return false;
+
+        return true;
+      });
+    }
+
+    function renderPage(list) {
+      const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > pages) currentPage = pages;
+
+      cards.forEach(c => c.style.display = 'none');
+      list
+        .slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+        .forEach(c => c.style.display = 'flex');
+
+      pagination.innerHTML = '';
+      if (pages > 1) {
+        const makeBtn = (label, target, active) => {
+          const btn = document.createElement('a');
+          btn.href = '#';
+          btn.className = 'page-btn' + (active ? ' active' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', e => {
+            e.preventDefault();
+            currentPage = target;
+            renderPage(currentFiltered);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          pagination.appendChild(btn);
+        };
+        makeBtn('‹', Math.max(1, currentPage - 1), false);
+        for (let i = 1; i <= pages; i++) makeBtn(i, i, i === currentPage);
+        makeBtn('›', Math.min(pages, currentPage + 1), false);
+      }
+
+      emptyState.style.display = list.length ? 'none' : 'block';
+    }
+
+    function applyFilters(resetPage) {
+      if (resetPage) currentPage = 1;
+      currentFiltered = getFiltered();
+      renderPage(currentFiltered);
+    }
+
+    // ============ Подключение событий (в самом конце) ============
+    rangeMin.addEventListener('input', () => { updateRange(); applyFilters(true); });
+    rangeMax.addEventListener('input', () => { updateRange(); applyFilters(true); });
+
+    document.querySelectorAll('.check input').forEach(cb =>
+      cb.addEventListener('change', () => applyFilters(true)));
+
+    document.getElementById('applyBtn').addEventListener('click', () => applyFilters(true));
+    [priceFromInput, priceToInput].forEach(inp =>
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') applyFilters(true); }));
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.querySelectorAll('.check input').forEach(cb => cb.checked = false);
+      rangeMin.value = rangeMin.min;
+      rangeMax.value = rangeMax.max;
+      priceFromInput.value = '';
+      priceToInput.value = '';
+      updateRange();
+      applyFilters(true);
+    });
+
+    // Первичный запуск — когда всё уже объявлено
+    updateRange();
+    applyFilters(false);
+  </script>
+</body>
+</html>

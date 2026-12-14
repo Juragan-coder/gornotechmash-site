@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — ГОРНТЕХМАШ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-600: #2E5FB7;
+    --brand-700: #244A8F;
+    --brand-800: #1C396E;
+    --brand-100: #E8EEF9;
+    --brand-050: #F0F4FA;
+    --n-0:   #FFFFFF;
+    --n-50:  #F6F7F9;
+    --n-100: #E3E7EC;
+    --n-300: #9AA3AE;
+    --n-600: #5A6472;
+    --n-800: #1C242E;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scrollbar-gutter: stable; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--n-800);
+    background: var(--n-50);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, .logo { font-family: 'Montserrat', Arial, sans-serif; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    width: 100%;
+  }
+
+  main { flex: 1; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    width: 100%;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 72px;
+    min-width: 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    color: var(--n-800);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--brand-600);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .main-nav a {
+    font-size: 14px;
+    color: var(--n-600);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    text-align: center;
+  }
+
+  .main-nav a::after {
+    content: attr(data-text);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+  }
+
+  .main-nav a:hover { color: var(--brand-600); }
+  .main-nav a.active {
+    color: var(--brand-600);
+    font-weight: 600;
+    border-bottom-color: var(--brand-600);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .search {
+    flex: 0 1 200px;
+    min-width: 130px;
+    height: 40px;
+    border: 1px solid var(--n-100);
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--n-800);
+    background: var(--n-50);
+    outline: none;
+  }
+  .search::placeholder { color: var(--n-300); }
+  .search:focus { border-color: var(--brand-600); background: #fff; }
+
+  /* ============ Бургер-меню (мобильное) ============ */
+  .burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--brand-050);
+    border: 1px solid var(--brand-100);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .burger:hover {
+    background: var(--brand-100);
+    border-color: var(--brand-600);
+  }
+  .burger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--n-800);
+    border-radius: 2px;
+    transition: transform .2s, opacity .2s;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--n-0);
+    border-bottom: 1px solid var(--n-100);
+    padding: 8px 16px 16px;
+  }
+  .mobile-nav a {
+    padding: 12px 4px;
+    font-size: 15px;
+    color: var(--n-800);
+    text-decoration: none;
+    border-bottom: 1px solid var(--n-100);
+  }
+  .mobile-nav a.active { color: var(--brand-600); font-weight: 600; }
+  .mobile-nav.open { display: flex; }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--brand-600); color: #fff; }
+  .btn-primary:hover { background: var(--brand-700); }
+  .btn-primary:active { background: var(--brand-800); }
+
+  .breadcrumbs {
+    margin: 24px 0 16px;
+    font-size: 13px;
+    color: var(--n-300);
+  }
+  .breadcrumbs a { color: var(--n-300); text-decoration: none; }
+  .breadcrumbs a:hover { color: var(--brand-600); }
+  .breadcrumbs .sep { margin: 0 8px; }
+
+  .page-title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+
+  /* ============ Контакты: реквизиты + форма ============ */
+  .contacts-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 64px;
+  }
+
+  /* --- Блок реквизитов --- */
+  .requisites {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .requisites h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .requisites-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .req-item .req-label {
+    font-size: 13px;
+    color: var(--n-300);
+    margin-bottom: 4px;
+  }
+
+  .req-item .req-value {
+    font-size: 14px;
+    color: var(--n-800);
+    line-height: 1.5;
+  }
+
+  .req-item .req-value a {
+    color: var(--brand-600);
+    text-decoration: none;
+  }
+  .req-item .req-value a:hover { text-decoration: underline; }
+
+  .requisites-divider {
+    height: 1px;
+    background: var(--n-100);
+    margin: 8px 0;
+  }
+
+  /* --- Форма обратной связи --- */
+  .feedback {
+    background: var(--n-0);
+    border: 1px solid var(--n-100);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .feedback h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-field.full { grid-column: 1 / -1; }
+
+  .form-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--n-600);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    height: 44px;
+    border: 1px solid var(--n-100);
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--n-800);
+    background: var(--n-50);
+    outline: none;
+    width: 100%;
+    transition: border-color .15s, background .15s;
+  }
+
+  .form-field textarea {
+    height: auto;
+    min-height: 120px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: var(--n-300); }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--brand-600);
+    background: #fff;
+  }
+
+  .form-note {
+    font-size: 12px;
+    color: var(--n-300);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  footer {
+    background: var(--n-800);
+    color: #fff;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    align-items: start;
+    padding: 28px 60px;
+  }
+
+  .footer-req {
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,.75);
+    justify-self: start;
+  }
+
+  .footer-contacts { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.85); }
+  .footer-contacts a { color: #fff; text-decoration: none; }
+
+  .footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .footer-nav a { color: rgba(255,255,255,.85); text-decoration: none; white-space: nowrap; }
+  .footer-nav a:hover { color: #fff; text-decoration: underline; }
+  .footer-nav.right { justify-self: end; text-align: right; }
+
+  /* ============ Адаптив ============ */
+  @media (max-width: 1100px) {
+    .container { padding: 0 32px; }
+    .footer-inner { padding: 28px 32px; grid-template-columns: 1fr 1fr; }
+    .search { flex-basis: 150px; }
+    .main-nav { gap: 18px; }
+    .contacts-layout { grid-template-columns: 1fr; }
+    .footer-nav.right { justify-self: start; text-align: left; }
+  }
+
+  @media (max-width: 900px) {
+    .main-nav { display: none; }
+    .burger { display: flex; }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ============ Узкие телефоны (до 640px) ============ */
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+
+    /* Шапка */
+    .search { display: none; }
+    .header-right { gap: 10px; }
+    .btn { padding: 9px 14px; font-size: 13px; }
+    .header-inner { gap: 12px; height: 64px; }
+    .logo { font-size: 16px; }
+    .logo-mark { width: 34px; height: 34px; font-size: 11px; }
+    .logo-name { display: none; }
+
+    /* Заголовок */
+    .breadcrumbs { margin-top: 20px; }
+    .page-title { font-size: 24px; margin-bottom: 20px; }
+
+    /* Блоки */
+    .requisites, .feedback { padding: 20px 16px; }
+    .contacts-layout { gap: 20px; margin-bottom: 40px; }
+    .feedback .btn-primary { width: 100%; padding: 13px 20px; font-size: 14px; }
+
+    /* Подвал */
+    .footer-inner { padding: 24px 16px; grid-template-columns: 1fr; gap: 20px; }
+    .footer-nav.right { justify-self: start; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="container header-inner">
+      <a href="Главная страница.html" class="logo">
+        <span class="logo-mark">ГТМ</span>
+        <span class="logo-name">ГОРНТЕХМАШ</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="Каталог.html" data-text="Каталог">Каталог</a>
+        <a href="О компании.html" data-text="О компании">О компании</a>
+        <a href="Страница входа.html" data-text="Личный кабинет">Личный кабинет</a>
+        <a href="Контакты.html" data-text="Контакты" class="active">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="Оставить заявку.html" class="btn btn-primary">Оставить заявку</a>
+        <input type="search" class="search" placeholder="Поиск по каталогу...">
+      </div>
+
+      <button class="burger" id="burgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="Каталог.html">Каталог</a>
+      <a href="О компании.html">О компании</a>
+      <a href="Страница входа.html">Личный кабинет</a>
+      <a href="Контакты.html" class="active">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs">
+        <a href="Главная страница.html">Главная</a>
+        <span class="sep">/</span>
+        <span>Контакты</span>
+      </nav>
+
+      <h1 class="page-title">Контакты</h1>
+
+      <div class="contacts-layout">
+
+        <!-- Реквизиты и адрес -->
+        <aside class="requisites">
+          <h2>Реквизиты и адрес</h2>
+
+          <div class="requisites-list">
+            <div class="req-item">
+              <div class="req-label">Телефон</div>
+              <div class="req-value"><a href="tel:+70000000000">+7 (000) 000-00-00</a></div>
+            </div>
+
+            <div class="req-item">
+              <div class="req-label">E-mail</div>
+              <div class="req-value"><a href="mailto:info@example.ru">info@example.ru</a></div>
+            </div>
+
+            <div class="requisites-divider"></div>
+
+            <div class="req-item">
+              <div class="req-label">Адрес</div>
+              <div class="req-value">г. Тюмень, ул. Примерная, д. 1, стр. 2</div>
+            </div>
+
+            <div class="req-item">
+              <div class="req-label">Режим работы</div>
+              <div class="req-value">Пн–Пт: 9:00–18:00, Сб–Вс: выходные</div>
+            </div>
+
+            <div class="requisites-divider"></div>
+
+            <div class="req-item">
+              <div class="req-label">ИНН</div>
+              <div class="req-value">0000000000</div>
+            </div>
+
+            <div class="req-item">
+              <div class="req-label">ОГРН</div>
+              <div class="req-value">1000000000000</div>
+            </div>
+
+            <div class="req-item">
+              <div class="req-label">Наименование</div>
+              <div class="req-value">ООО «ГОРНТЕХМАШ»</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Форма обратной связи -->
+        <section class="feedback">
+          <h2>Форма обратной связи</h2>
+
+          <form action="#" method="post" data-entity="Сообщение">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="f-name">Имя</label>
+                <input type="text" id="f-name" name="name" placeholder="Ваше имя" required>
+              </div>
+
+              <div class="form-field">
+                <label for="f-org">Организация</label>
+                <input type="text" id="f-org" name="organization" placeholder="Название организации">
+              </div>
+
+              <div class="form-field">
+                <label for="f-phone">Телефон</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+              </div>
+
+              <div class="form-field">
+                <label for="f-email">E-mail</label>
+                <input type="email" id="f-email" name="email" placeholder="you@company.ru" required>
+              </div>
+
+              <div class="form-field full">
+                <label for="f-subject">Тема обращения</label>
+                <input type="text" id="f-subject" name="subject" placeholder="Например: подбор дробилки">
+              </div>
+
+              <div class="form-field full">
+                <label for="f-message">Сообщение</label>
+                <textarea id="f-message" name="message" placeholder="Опишите ваш запрос: тип оборудования, задачи, объемы..." required></textarea>
+              </div>
+            </div>
+
+            <p class="form-note">Нажимая «Отправить», вы соглашаетесь с политикой конфиденциальности и обработкой персональных данных.</p>
+
+            <button type="submit" class="btn btn-primary">Отправить</button>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-req">Реквизиты ИНН / ОГРН, адрес</div>
+      <div class="footer-contacts">
+        Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a><br>
+        E-mail: <a href="mailto:info@example.ru">info@example.ru</a>
+      </div>
+      <nav class="footer-nav">
+        <a href="Главная страница.html">Главная</a>
+        <a href="Каталог.html">Каталог</a>
+        <a href="О компании.html">О компании</a>
+        <a href="Контакты.html">Контакты</a>
+      </nav>
+      <nav class="footer-nav right">
+        <a href="Сертификат ТР ТС.pdf" download>Сертификаты</a>
+        <a href="#">Политика конфиденциальности</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // ============ Бургер-меню ============
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    burgerBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      burgerBtn.classList.toggle('open');
+    });
+  </script>
+
+  <!-- Модалки и валидация форм: скрипт встроен прямо в страницу -->
+  <script>
+    (function () {
+      'use strict';
+
+      var style = document.createElement('style');
+      style.textContent = `
+        .gtm-modal-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(28, 36, 46, .45);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+          opacity: 0;
+          transition: opacity .2s;
+        }
+        .gtm-modal-overlay.show { opacity: 1; }
+
+        .gtm-modal {
+          max-width: 420px;
+          width: calc(100% - 32px);
+          border-radius: 12px;
+          padding: 28px;
+          display: flex;
+          align-items: flex-start;
+          gap: 16px;
+          box-shadow: 0 16px 48px rgba(28, 36, 46, .2);
+          transform: translateY(8px);
+          transition: transform .2s;
+        }
+        .gtm-modal-overlay.show .gtm-modal { transform: translateY(0); }
+
+        .gtm-modal.success {
+          background: #E8F5E9;
+          border: 2px solid #2E7D32;
+          color: #1B5E20;
+        }
+
+        .gtm-modal.error {
+          background: #FDECEA;
+          border: 2px solid #C62828;
+          color: #8E1B14;
+        }
+
+        .gtm-modal-icon {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+        }
+        .gtm-modal.success .gtm-modal-icon { background: #2E7D32; }
+        .gtm-modal.error   .gtm-modal-icon { background: #C62828; }
+
+        .gtm-modal-title {
+          font-family: 'Montserrat', Arial, sans-serif;
+          font-size: 17px;
+          font-weight: 600;
+          margin-bottom: 6px;
+        }
+        .gtm-modal-text {
+          font-size: 14px;
+          line-height: 1.5;
+        }
+        .gtm-modal-text ul {
+          margin: 8px 0 0;
+          padding-left: 18px;
+        }
+        .gtm-modal-text li { margin-bottom: 2px; }
+
+        .gtm-modal-close {
+          margin-left: auto;
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          font-size: 20px;
+          line-height: 1;
+          color: inherit;
+          opacity: .6;
+          padding: 2px;
+        }
+        .gtm-modal-close:hover { opacity: 1; }
+      `;
+      document.head.appendChild(style);
+
+      var overlayEl = null;
+
+      function showModal(type, title, html) {
+        closeModal(true);
+
+        overlayEl = document.createElement('div');
+        overlayEl.className = 'gtm-modal-overlay';
+
+        var icon = type === 'success'
+          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5V14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="18.5" r="1.8" fill="#fff"/></svg>';
+
+        overlayEl.innerHTML =
+          '<div class="gtm-modal ' + type + '" role="alert" aria-live="assertive">' +
+            '<div class="gtm-modal-icon">' + icon + '</div>' +
+            '<div>' +
+              '<div class="gtm-modal-title">' + title + '</div>' +
+              '<div class="gtm-modal-text">' + html + '</div>' +
+            '</div>' +
+            '<button class="gtm-modal-close" aria-label="Закрыть">&times;</button>' +
+          '</div>';
+
+        document.body.appendChild(overlayEl);
+        requestAnimationFrame(function () { overlayEl.classList.add('show'); });
+
+        overlayEl.querySelector('.gtm-modal-close').addEventListener('click', function () { closeModal(); });
+        overlayEl.addEventListener('click', function (e) { if (e.target === overlayEl) closeModal(); });
+        document.addEventListener('keydown', escHandler);
+      }
+
+      function escHandler(e) { if (e.key === 'Escape') closeModal(); }
+
+      function closeModal(instant) {
+        document.removeEventListener('keydown', escHandler);
+        if (!overlayEl) return;
+        var el = overlayEl;
+        overlayEl = null;
+        if (instant) { el.remove(); return; }
+        el.classList.remove('show');
+        setTimeout(function () { el.remove(); }, 200);
+      }
+
+      function bindForm(form) {
+        form.setAttribute('novalidate', 'novalidate');
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var invalid = [];
+
+          form.querySelectorAll('input, textarea').forEach(function (field) {
+            field.style.borderColor = '';
+            if (!field.checkValidity()) {
+              field.style.borderColor = '#C62828';
+              var label = form.querySelector('label[for="' + field.id + '"]');
+              invalid.push((label ? label.textContent : field.name) + ' — заполните корректно');
+            }
+          });
+
+          if (invalid.length) {
+            showModal('error', 'Не удалось отправить',
+              'Проверьте данные:' +
+              '<ul>' + invalid.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
+            return;
+          }
+
+          showModal('success',
+            'Сообщение отправлено!',
+            'Менеджер свяжется с вами в рабочее время в течение часа.');
+
+          form.reset();
+        });
+      }
+
+      document.querySelectorAll('form').forEach(bindForm);
+    })();
+  </script>
+
+</body>
+</html>
